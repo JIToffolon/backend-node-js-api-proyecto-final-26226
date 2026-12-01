@@ -3,7 +3,7 @@ import jwt from "jsonwebtoken";
 export const login = (req, res) => {
     const { email, password } = req.body ?? {};
     if (!email || !password) {
-        return res.status(404).json({
+        return res.status(400).json({
             error: "Email y contraseñas son obligatorios",
         })
     }
